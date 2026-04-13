@@ -8,8 +8,6 @@ import xgboost as xgb
 import pickle
 import warnings
 warnings.filterwarnings('ignore')
-import os
-os.chdir(r'C:\Users\Nayak\OneDrive\Desktop\urban mobility project')
 # ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="NYC Urban Mobility Intelligence",
