@@ -6,6 +6,8 @@ import matplotlib.colors as mcolors
 import seaborn as sns
 import xgboost as xgb
 import pickle
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
 import warnings
 warnings.filterwarnings('ignore')
 # ── Page config ───────────────────────────────────────────────────────────────
@@ -125,12 +127,12 @@ st.markdown("""
 # ── Load data ─────────────────────────────────────────────────────────────────
 @st.cache_data
 def load_data():
-    demand = pd.read_parquet('demand_features.parquet')
-    rebalance = pd.read_parquet('rebalancing_results.parquet')
-    with open('app_stats.pkl', 'rb') as f:
+    demand = pd.read_parquet(BASE_DIR / 'data' / 'processed' / 'demand_features.parquet')
+    rebalance = pd.read_parquet(BASE_DIR / 'data' / 'processed' / 'rebalancing_results.parquet')
+    with open(BASE_DIR / 'models' / 'app_stats.pkl', 'rb') as f:
         stats = pickle.load(f)
     model = xgb.XGBRegressor()
-    model.load_model('xgb_model.json')
+    model.load_model(str(BASE_DIR / 'models' / 'xgb_model.json'))
     return demand, rebalance, stats, model
 
 demand_top, rebalance_df, stats, model = load_data()
