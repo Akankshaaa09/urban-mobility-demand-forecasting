@@ -39,10 +39,15 @@ Python · pandas · XGBoost · Prophet · scikit-learn · Plotly · Streamlit
 
 bash
 git clone https://github.com/Akankshaaa09/urban-mobility-demand-forecasting.git
+
 cd urban-mobility-demand-forecasting
+
 pip install -r requirements.txt
+
 python src/download_data.py          # fetches raw NYC TLC data
+
 python src/baseline_comparison.py    # walk-forward comparison, ~2-4 min
+
 streamlit run app/app.py
 
 **Methodology notes**
