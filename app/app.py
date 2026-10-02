@@ -51,8 +51,10 @@ header[data-testid="stHeader"] { background: transparent !important; }
 div[data-testid="stButton"] button { border-radius: 999px !important; font-weight: 600 !important; font-size: 13.5px !important;
   padding: 9px 16px !important; border: 1px solid #E9E2D3 !important; background: #fff !important; color: #111 !important; transition: all .2s ease; }
 div[data-testid="stButton"] button:hover { border-color: #E4572E !important; color: #E4572E !important; transform: translateY(-1px); }
-div[data-testid="stButton"] button[kind="primary"] { background: #111 !important; color: #fff !important; border-color: #111 !important; }
-div[data-testid="stButton"] button[kind="primary"]:hover { background: #E4572E !important; border-color: #E4572E !important; color: #fff !important; }
+div[data-testid="stButton"] button p, div[data-testid="stButton"] button span { color: inherit !important; }
+div[data-testid="stButton"] button[kind="primary"], div[data-testid="stButton"] button[data-testid="stBaseButton-primary"] { background: #111 !important; color: #fff !important; border-color: #111 !important; }
+div[data-testid="stButton"] button[kind="primary"] *, div[data-testid="stButton"] button[data-testid="stBaseButton-primary"] * { color: #fff !important; }
+div[data-testid="stButton"] button[kind="primary"]:hover, div[data-testid="stButton"] button[data-testid="stBaseButton-primary"]:hover { background: #E4572E !important; border-color: #E4572E !important; color: #fff !important; }
 
 /* cards */
 div[data-testid="stVerticalBlockBorderWrapper"] > div { background: #fff !important; border: 1px solid #E9E2D3 !important;
